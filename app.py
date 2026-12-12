@@ -35,12 +35,9 @@ header[data-testid="stHeader"] {display: none;}
 """, unsafe_allow_html=True)
 
 
-@st.cache_resource  # one motor, shared by every browser tab
-def get_motor():
-    return Motor()
-
-
-motor = get_motor()
+if "motor_instance" not in st.session_state:
+    st.session_state["motor_instance"] = Motor()
+motor = st.session_state["motor_instance"]
 
 
 # ---------- Screen 1: motor end ----------
@@ -62,7 +59,7 @@ def motor_screen():
     st.title("Motor end")
     st.caption("Pump 3 · 7.5 kW · 415 V · 14.5 A")
 
-    # Always show what the shared motor is doing right now
+    # Keep controls in sync with this session's motor.
     st.session_state.on = motor.on
     st.session_state.load = motor.load
     for key in FAULTS:

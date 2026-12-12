@@ -18,6 +18,8 @@ anomaly checks, alarms, and estimates for developing faults.
   vibration, alarms, and slow-fault forecasts.
 - **Live simulation:** dashboard readings refresh once per second while open.
 - **Anomaly check and health score:** lightweight NumPy-based calculations.
+- **Per-session simulation:** each browser session has its own motor state and
+  controls.
 
 ## Operate the app
 
