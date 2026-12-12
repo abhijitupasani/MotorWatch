@@ -19,6 +19,41 @@ anomaly checks, alarms, and estimates for developing faults.
 - **Live simulation:** dashboard readings refresh once per second while open.
 - **Anomaly check and health score:** lightweight NumPy-based calculations.
 
+## Operate the app
+
+The app has two screens. The navigation menu is hidden, so open either route
+directly:
+
+- [Motor end — controls](https://motorwatch-dashboard.streamlit.app/motor)
+- [Panel dashboard — readings and alarms](https://motorwatch-dashboard.streamlit.app/dashboard)
+
+### Motor end (`/motor`)
+
+- **Motor running:** start or stop the simulated motor.
+- **Load (%):** adjust the simulated motor load from 20% to 120%.
+- **Reset motor:** restore the simulation to its initial settings and clear its
+  accumulated fault history and alarms.
+- **Sudden faults:** toggle a simulated phase loss, overload, low voltage, or
+  blocked cooling fan. The dashboard reflects the resulting readings and
+  alarms.
+- **Slow faults:** choose Off, Slow, or Fast for bearing wear, cooling-path
+  clogging, and a loosening terminal. These build up while the motor is
+  running.
+- **Time-lapse:** when enabled, one second represents one simulated day for
+  slow faults. It is enabled by default.
+- **Skip 10 days:** advance the slow-fault simulation by ten days while the
+  motor is running.
+
+### Panel dashboard (`/dashboard`)
+
+The dashboard refreshes automatically once per second. It shows the motor's
+status and health score, estimated power and run hours, active alarms,
+slow-fault forecasts, live gauges, and recent reading trends. Use the motor
+controls to change the simulation and observe how the dashboard responds.
+
+All data is simulated; this app does not read from or control physical motor
+equipment.
+
 ## Requirements
 
 - Python 3.10 or later
@@ -68,15 +103,6 @@ To deploy your own copy:
 After deployment, code pushed to the selected GitHub branch triggers an app
 redeploy. The public app URL is
 <https://motorwatch-dashboard.streamlit.app/>.
-
-## Other hosting platforms
-
-This app uses Streamlit's long-running server and WebSocket-based browser
-connection, so it is **not directly deployable to Vercel's standard serverless
-functions** as-is. A Vercel deployment would require converting the Streamlit
-UI to a Vercel-compatible frontend and replacing the app server with suitable
-API endpoints. This repository does not include that conversion or a Vercel
-deployment configuration.
 
 ## Project files
 
