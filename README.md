@@ -21,13 +21,13 @@ anomaly checks, alarms, and estimates for developing faults.
 
 ## Operate the app
 
-The app has two screens. The navigation menu is hidden, so open either route
-directly:
+The motor controls are the app's home page. The navigation menu is hidden, so
+use these links to switch between the two screens:
 
-- [Motor end — controls](https://motorwatch-dashboard.streamlit.app/motor)
+- [Motor end — controls](https://motorwatch-dashboard.streamlit.app/)
 - [Panel dashboard — readings and alarms](https://motorwatch-dashboard.streamlit.app/dashboard)
 
-### Motor end (`/motor`)
+### Motor end (home page)
 
 - **Motor running:** start or stop the simulated motor.
 - **Load (%):** adjust the simulated motor load from 20% to 120%.
@@ -84,8 +84,8 @@ python -m streamlit run app.py
 ```
 
 Open the local URL printed by Streamlit (normally
-<http://localhost:8501>). The navigation is hidden; use `/motor` for motor
-controls and `/dashboard` for the panel.
+<http://localhost:8501>) for the motor controls. Open
+<http://localhost:8501/dashboard> for the panel dashboard.
 
 ## Deploy on Streamlit Community Cloud
 
